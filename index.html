@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gagan Garments | Premium Clothing | Sangaria, Rajasthan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FAFAFA;
+      color: #2B2B2B;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+    
+    /* COLORS */
+    :root {
+      --black: #0F0F0F;
+      --white: #FAFAFA;
+      --grey: #2B2B2B;
+      --gold: #C6A86D;
+      --light-grey: #E5E5E5;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15,15,15,0.95);
+      backdrop-filter: blur(20px);
+      z-index: 1000;
+      padding: 1rem 5%;
+      transition: all 0.3s ease;
+    }
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+      cursor: pointer;
+    }
+    .nav-link:hover { color: var(--gold); }
+    .categories-btn {
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.8rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .categories-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(198,168,109,0.4);
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(15,15,15,0.6), rgba(15,15,15,0.4)),
+                  url('https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    .hero-content h1 {
+      font-size: 5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .hero-content .tagline {
+      font-size: 1.5rem;
+      margin-bottom: 3rem;
+      opacity: 0.95;
+      font-weight: 300;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 1.2rem 2.5rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--black);
+      box-shadow: 0 10px 30px rgba(198,168,109,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(198,168,109,0.5);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    .btn-secondary:hover {
+      background: white;
+      color: var(--black);
+      transform: translateY(-3px);
+    }
+
+    /* CATEGORIES OVERLAY */
+    .categories-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,15,15,0.95);
+      backdrop-filter: blur(20px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 3rem;
+      padding: 2rem;
+    }
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .category-item {
+      text-align: center;
+      color: white;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      perspective: 1000px;
+    }
+    .category-card {
+      width: 250px;
+      height: 300px;
+      margin: 0 auto 1rem;
+      background-size: cover;
+      background-position: center;
+      border-radius: 20px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: rotate3D 20s linear infinite;
+    }
+    .category-item:hover .category-card {
+      animation-play-state: paused;
+      transform: rotateY(10deg) scale(1.1);
+      box-shadow: 0 30px 80px rgba(198,168,109,0.3);
+    }
+    .category-name {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-top: 1rem;
+      opacity: 0.9;
+    }
+    @keyframes rotate3D {
+      0% { transform: rotateY(0deg); }
+      100% { transform: rotateY(360deg); }
+    }
+    .close-overlay {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .close-overlay:hover { color: var(--gold); }
+
+    /* PRODUCTS */
+    .products {
+      padding: 120px 5% 80px;
+      background: var(--white);
+    }
+    .section-title {
+      text-align: center;
+      font-size: 3.5rem;
+      color: var(--black);
+      margin-bottom: 4rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -1rem;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: var(--gold);
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+    }
+    .product-image {
+      height: 320px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .product-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: left 0.6s ease;
+    }
+    .product-card:hover .product-image::before {
+      left: 0;
+    }
+    /* Specific hover images */
+    .tshirt-image::before { background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+    .hoodie-image::before { background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+    .sweatshirt-image::before { background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1529139578434-50e22b39a758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+    .jeans-image::before { background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'); }
+    
+    .product-info {
+      padding: 2rem;
+    }
+    .product-name {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--black);
+    }
+    .product-price {
+      font-size: 1.3rem;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .sizes {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .size-btn {
+      width: 45px;
+      height: 45px;
+      border: 2px solid var(--light-grey);
+      background: white;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .size-btn:hover,
+    .size-btn.active {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: var(--black);
+      transform: scale(1.1);
+    }
+    .no-cod { 
+      font-size: 0.85rem; 
+      color: #E74C3C; 
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .whatsapp-btn {
+      width: 100%;
+      background: #25D366;
+      color: white;
+      padding: 1rem;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .whatsapp-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(37,211,102,0.4);
+    }
+
+    /* REVIEWS */
+    .reviews {
+      padding: 100px 5%;
+      background: var(--light-grey);
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 4rem auto 0;
+    }
+    .review-card {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.08);
+      opacity: 0;
+      transform: translateY(50px);
+      transition: all 0.6s ease;
+    }
+    .review-card.animate { opacity: 1; transform: translateY(0); }
+    .stars {
+      color: var(--gold);
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .reviewer {
+      font-weight: 600;
+      color: var(--black);
+      margin-bottom: 0.5rem;
+    }
+    .location-tag {
+      color: var(--gold);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+    .review-text {
+      color: var(--grey);
+      line-height: 1.7;
+    }
+    .trust-badges {
+      text-align: center;
+      margin-top: 4rem;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--black);
+      color: white;
+      padding: 1rem 2rem;
+      margin: 0 1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* LOCATION */
+    .location {
+      padding: 100px 5%;
+      background: var(--white);
+      text-align: center;
+    }
+    .location-card {
+      max-width: 800px;
+      margin: 0 auto;
+      background: var(--light-grey);
+      border-radius: 24px;
+      padding: 4rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+    }
+    .map-container {
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 2rem;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+    }
+
+    /* CONTACT */
+    .contact {
+      padding: 80px 5%;
+      background: var(--black);
+      color: white;
+      text-align: center;
+    }
+    .contact-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 3rem auto 0;
+    }
+    .contact-item {
+      padding: 2rem;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+    .contact-item i {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--grey);
+      color: white;
+      text-align: center;
+      padding: 3rem 5% 2rem;
+    }
+
+    /* WHATSAPP FLOAT */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 60px;
+      height: 60px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(37,211,102,0.4);
+      z-index: 1000;
+      transition: all 0.3s;
+      animation: pulse 2s infinite;
+    }
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(37,211,102,0.6);
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .hero-content h1 { font-size: 3rem; }
+      .hero-buttons { flex-direction: column; align-items: center; }
+      .nav-links { display: none; }
+      .categories-grid { grid-template-columns: repeat(2, 1fr); }
+      .products-grid { grid-template-columns: 1fr; }
+    }
+
+    /* SCROLL ANIMATIONS */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-container">
+      <a href="#" class="logo">Gagan Garments</a>
+      <ul class="nav-links">
+        <li><a class="nav-link" href="#products">Shop</a></li>
+        <li><a class="nav-link" href="#reviews">Reviews</a></li>
+        <li><a class="nav-link" href="#location">Visit</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
+        <li><button class="categories-btn nav-link" onclick="toggleCategories()">Categories</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content fade-in">
+      <h1>Gagan Garments</h1>
+      <p class="tagline">Premium Wear for Everyday Style</p>
+      <div class="hero-buttons">
+        <a href="#products" class="btn btn-primary"><i class="fas fa-shopping-bag"></i> Shop Now</a>
+        <a href="https://wa.me/917375093262?text=Hi%20Gagan%20Garments!%20I%27d%20like%20to%20order%20clothes." class="btn btn-secondary" target="_blank">
+          <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES OVERLAY -->
+  <div id="categoriesOverlay" class="categories-overlay">
+    <div class="close-overlay" onclick="toggleCategories()">&times;</div>
+    <div class="categories-grid">
+      <div class="category-item" onclick="openCategory('tshirts')">
+        <div class="category-card tshirt-image" style="background-image: url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="category-name">T-Shirts</div>
+      </div>
+      <div class="category-item" onclick="openCategory('hoodies')">
+        <div class="category-card hoodie-image" style="background-image: url('https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="category-name">Hoodies</div>
+      </div>
+      <div class="category-item" onclick="openCategory('sweatshirts')">
+        <div class="category-card sweatshirt-image" style="background-image: url('https://images.unsplash.com/photo-1529139578434-50e22b39a758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="category-name">Sweatshirts</div>
+      </div>
+      <div class="category-item" onclick="openCategory('jeans')">
+        <div class="category-card jeans-image" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="category-name">Jeans</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="products">
+    <h2 class="section-title fade-in">Featured Collection</h2>
+    <div class="products-grid">
+      <div class="product-card fade-in">
+        <div class="product-image tshirt-image" style="background-image: url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="product-info">
+          <div class="product-name">Premium Cotton T-Shirt</div>
+          <div class="product-price">₹799</div>
+          <div class="sizes">
+            <div class="size-btn" data-size="S">S</div>
+            <div class="size-btn" data-size="M">M</div>
+            <div class="size-btn active" data-size="L">L</div>
+            <div class="size-btn" data-size="XL">XL</div>
+          </div>
+          <div class="no-cod">⚠️ NO COD - WhatsApp Orders Only</div>
+          <a href="https://wa.me/917375093262?text=Hi!%20I%20want%20Premium%20Cotton%20T-Shirt%20Size%20L%20-%20₹799" class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-image hoodie-image" style="background-image: url('https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="product-info">
+          <div class="product-name">Oversized Hoodie</div>
+          <div class="product-price">₹1,499</div>
+          <div class="sizes">
+            <div class="size-btn" data-size="M">M</div>
+            <div class="size-btn active" data-size="L">L</div>
+            <div class="size-btn" data-size="XL">XL</div>
+            <div class="size-btn" data-size="XXL">XXL</div>
+          </div>
+          <div class="no-cod">⚠️ NO COD - WhatsApp Orders Only</div>
+          <a href="https://wa.me/917375093262?text=Hi!%20I%20want%20Oversized%20Hoodie%20Size%20L%20-%20₹1499" class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-image sweatshirt-image" style="background-image: url('https://images.unsplash.com/photo-1529139578434-50e22b39a758?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="product-info">
+          <div class="product-name">Crew Neck Sweatshirt</div>
+          <div class="product-price">₹1,199</div>
+          <div class="sizes">
+            <div class="size-btn" data-size="S">S</div>
+            <div class="size-btn" data-size="M">M</div>
+            <div class="size-btn active" data-size="L">L</div>
+            <div class="size-btn" data-size="XL">XL</div>
+          </div>
+          <div class="no-cod">⚠️ NO COD - WhatsApp Orders Only</div>
+          <a href="https://wa.me/917375093262?text=Hi!%20I%20want%20Crew%20Neck%20Sweatshirt%20Size%20L%20-%20₹1199" class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+      <div class="product-card fade-in">
+        <div class="product-image jeans-image" style="background-image: url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="product-info">
+          <div class="product-name">Slim Fit Jeans</div>
+          <div class="product-price">₹1,799</div>
+          <div class="sizes">
+            <div class="size-btn" data-size="30">30</div>
+            <div class="size-btn active" data-size="32">32</div>
+            <div class="size-btn" data-size="34">34</div>
+            <div class="size-btn" data-size="36">36</div>
+          </div>
+          <div class="no-cod">⚠️ NO COD - WhatsApp Orders Only</div>
+          <a href="https://wa.me/917375093262?text=Hi!%20I%20want%20Slim%20Fit%20Jeans%20Size%2032%20-%20₹1799" class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> Order on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews" class="reviews">
+    <h2 class="section-title">Trusted by Customers</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="reviewer">Rahul Sharma</div>
+        <div class="location-tag">Sangaria</div>
+        <div class="review-text">"Quality is excellent, trusted shop in Sangaria. Fast WhatsApp response and delivery."</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="reviewer">Priya Singh</div>
+        <div class="location-tag">Hanumangarh</div>
+        <div class="review-text">"Clothes are premium and prices reasonable. Best clothing store in the area!"</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <div class="reviewer">Vikram Patel</div>
+        <div class="location-tag">Sangaria</div>
+        <div class="review-text">"Very satisfied with hoodies and t-shirts. Reliable local brand, will order again."</div>
+      </div>
+    </div>
+    <div class="trust-badges">
+      <div class="badge"><i class="fas fa-store"></i> Trusted Local Store</div>
+      <div class="badge"><i class="fas fa-users"></i> 1000+ Happy Customers</div>
+      <div class="badge"><i class="fas fa-shipping-fast"></i> Fast WhatsApp Orders</div>
+    </div>
+  </section>
+
+  <!-- LOCATION -->
+  <section id="location" class="location">
+    <h2 class="section-title">Visit Our Store</h2>
+    <div class="location-card">
+      <h3 style="font-size: 2rem; color: var(--black); margin-bottom: 1rem;">Rishi Aashram Chowk, Sangaria</h3>
+      <p style="font-size: 1.2rem; color: var(--grey); margin-bottom: 2rem;">Plot No. XX, Rishi Aashram Chowk<br>Sangaria, Rajasthan 335063 [web:24]</p>
+      <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3498.424305928589!2d74.12692757607896!3d29.95330697497468!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x391774c2bfffffffff%3A0x0!2sSangaria%2C%20Rajasthan%20335063!5e0!3m2!1sen!2sin!4v1738500000000!5m2!1sen!2sin" width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <h2 class="section-title" style="color: white;">Get In Touch</h2>
+    <div class="contact-info">
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <h3>Order Line</h3>
+        <a href="tel:917375093262" style="color: white; font-size: 1.5rem; font-weight: 700;">+91 73750 93262</a>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-headset"></i>
+        <h3>Enquiry</h3>
+        <p>+91 90239 92824</p>
+        <p>+91 83067 93067</p>
+      </div>
+      <div class="contact-item">
+        <i class="fab fa-instagram"></i>
+        <h3>Follow Us</h3>
+        <a href="https://instagram.com/gagangarments" target="_blank" style="color: var(--gold); font-size: 1.3rem;">@gagangarments</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h3 style="color: var(--gold); margin-bottom: 1rem;">Gagan Garments</h3>
+      <p> Sangaria, Rajasthan</p>
+      <p style="margin-top: 1rem;">© 2026 Gagan Garments. Designed by Ayush.</p>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/917375093262?text=Hi%20Gagan%20Garments!%20I%27m%20interested%20in%20your%20premium%20clothing." class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp" style="font-size: 1.8rem; color: white;"></i>
+  </a>
+
+  <script>
+    // Categories overlay
+    function toggleCategories() {
+      const overlay = document.getElementById('categoriesOverlay');
+      overlay.style.display = overlay.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    function openCategory(category) {
+      // Simulate opening category page
+      alert(`Opening ${category.toUpperCase()} collection! (WhatsApp orders coming soon)`);
+      toggleCategories();
+    }
+
+    // Size selection
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.parentElement.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Scroll animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+    document.querySelectorAll('.review-card').forEach((el, index) => {
+      setTimeout(() => observer.observe(el), index * 200);
+    });
+
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('nav');
+      if (window.scrollY > 100) {
+        nav.style.background = 'rgba(15,15,15,0.98)';
+      } else {
+        nav.style.background = 'rgba(15,15,15,0.95)';
+      }
+    });
+  </script>
+</body>
+</html>
